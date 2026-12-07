@@ -8,7 +8,7 @@ year: 2019
 month: 2019/08
 url: /2019/08/02/קתב-יד-מדריך-התקנת-manuskript/
 cover:
-  image: /images/2018/01/logo_manuskript1-1.webp
+  image: /2018/01/logo_manuskript1-1.webp
 timeline_notification:
   - 1564728592
 publicize_tumblr_url:
@@ -51,9 +51,9 @@ tags:
 
 דרך אגב, גם כאן המפתח פירסם [מדריך פרקטי להפליא][7] להתקנה, והוא משתמש במילון העברי כדוגמא! לא תאמינו, אבל זה נכתב אחרי [דין ודברים][8] בינו לבלוגר נודניק במיוחד מישראל.
 
-קודם כל: יש להיכנס [לכאן][9] ולהוריד את הקבצים `he_IL.aff`, `he_IL.dic`. הקפידו להוריד את גרסת ה-Plain שלהם!<figure id="attachment_2574" aria-describedby="caption-attachment-2574" style="width: 822px" class="wp-caption aligncenter">
+קודם כל: יש להיכנס [לכאן][9] ולהוריד את הקבצים `he_IL.aff`, `he_IL.dic`. הקפידו להוריד את גרסת ה-Plain שלהם!
 
-[<img decoding="async" loading="lazy" class="wp-image-2574 size-full" src="/images/2019/08/manuskript-dict-screen-shot-1.png" alt="" width="822" height="321" />][10]<figcaption id="caption-attachment-2574" class="wp-caption-text">יש להוריד את גירסת ה-Plain בלבד</figcaption></figure> 
+![יש להוריד את גירסת ה-Plain בלבד](/images/2019/08/manuskript-dict-screen-shot-1.png)
 
 את הקבצים שהורדתם שימו בתוך ספריית `manuskript/enchant/share/enchant/myspell` הנמצאת בתוך ספריית התוכנה שפתחתם מה-ZIP בהתחלה.
 

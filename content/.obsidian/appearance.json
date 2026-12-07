@@ -9,5 +9,6 @@
   "nativeMenus": true,
   "textFontFamily": "Alef",
   "baseFontSize": 23,
-  "monospaceFontFamily": "Miriam Mono CLM"
+  "monospaceFontFamily": "Miriam Mono CLM",
+  "showRibbon": true
 }

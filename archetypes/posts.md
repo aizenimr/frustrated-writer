@@ -11,7 +11,7 @@ guid: {{ absURL "" }}{{ $url | urlize }}
 year: {{ substr $date 0 4 }}
 month: {{ replace (substr $date 0 7) "-" "/" }}
 cover:
-  image: /images/{{- replace (substr $date 0 7) "-" "/" -}}/XXXXX.png
+  image: /{{- replace (substr $date 0 7) "-" "/" -}}/XXXXX.png
   alt: תיאור התמונה עבור מנועי חיפוש
   caption: תיאור התמונה בפוסט
 categories:
