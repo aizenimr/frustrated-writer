@@ -25,7 +25,9 @@
 	.menu {
 		margin: 0.5rem 2rem 0.5rem 2rem;
 	}
-
+	.entry-content {
+		display: unset;
+	}
 	.sidebar {
 		margin-top: var(--gap);;
 	}
