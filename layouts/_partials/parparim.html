@@ -1,3 +1,15 @@
-<a href="https://isra-parparim.blogspot.com/" rel="external" target="_blank"
-  ><img src="/images/2020/08/parparim2.jpg" alt="אתר פרפרים" />
+{{- $img := "images/parparim2.jpg" -}}
+{{- $parparim := "https://isra-parparim.blogspot.com/" -}}
+{{- $alt := "אתר פרפרים" -}}
+{{- $cover := resources.Get $img -}}
+{{- $sizes := (slice "360" "480" "720" "1080" "1500") -}}
+{{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
+<a href="{{- $parparim -}}" rel="external" target="_blank">
+  <img loading="eager" srcset='{{- range $size := $sizes -}}
+                            {{- if (ge $cover.Width $size) }}
+                                {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).Permalink) (printf "%sw," $size) }}
+                            {{- end }}
+                        {{- end }}
+                        {{- printf "%s %dw" ($cover.Permalink) ($cover.Width) }}' src="{{ $cover.Permalink }}"
+    sizes="(min-width: 768px) 720px, 100vw" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $alt }}">
 </a>
