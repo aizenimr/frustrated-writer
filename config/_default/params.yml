@@ -10,7 +10,7 @@ ShowReadingTime: false
 disableSpecial1stPost: true
 displayFullLangName: false
 ShowPostNavLinks: true
-ShowBreadCrumbs: false
+ShowBreadCrumbs: true
 ShowCodeCopyButtons: true
 ShowRssButtonInSectionTermList: true
 ShowAllPagesInArchive: false
