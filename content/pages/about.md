@@ -1,6 +1,7 @@
 ---
 title: אודות
 author: נמרוד איזנברג
+summary: "אודות הבלוג וקצת על עצמי"
 type: page
 date: 2015-07-27T06:07:06+00:00
 hidemeta: true
