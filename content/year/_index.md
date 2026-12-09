@@ -1,0 +1,4 @@
+---
+title: "שנים"
+layout: "taxonomy"
+---
