@@ -42,6 +42,9 @@ iframe {
 .header-nav {
 	display: block;
 }
+html[dir="rtl"] .breadcrumbs svg {
+  transform: scaleX(-1);
+}
 .logo-container {
 	display: flex;
 	align-items: center;
@@ -164,8 +167,7 @@ aside li {
 	display: block;
 }
 .month-list.open li {
-	padding: 4px 0;
-	font-size: 14px;
+	font-size: smaller;
 	cursor: pointer;
 	list-style: none;
 }
