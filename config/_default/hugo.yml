@@ -20,7 +20,7 @@ minify:
 
 pagination:
   disableAliases: false
-  pagerSize: 10
+  pagerSize: 15
 
 languages:
   he:
