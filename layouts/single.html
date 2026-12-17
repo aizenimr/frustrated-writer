@@ -46,12 +46,7 @@
 
   <footer class="post-footer">
     {{- partial "series.html" . -}}
-    {{- $categories := .Language.Params.Taxonomies.category | default "categories" }}
-    <ul class="post-categories">
-      {{- range ($.GetTerms $categories) }}
-      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
-      {{- end }}
-    </ul>
+    {{- partial "categories.html" . -}}
     {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
     <ul class="post-tags">
       {{- range ($.GetTerms $tags) }}
