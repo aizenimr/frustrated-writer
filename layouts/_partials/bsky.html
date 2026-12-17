@@ -1,14 +1,32 @@
 {{- with site.Params.bluesky -}}
+<style>
+  .widget-powered-by {
+	text-align: left;
+	font-size: 0.7rem;
+	color: var(--secondary);
+	a {
+		color: inherit;
+		text-underline-offset: .25rem;
+		text-decoration: underline;
+	}
+}
+</style>
+<p class="widget-powered-by">Powered by <a href="https://github.com/Vincenius/bsky-embed" rel="noopener" target="_blank">bsky-embed</a></p>
 <script type="module" src="https://cdn.jsdelivr.net/npm/bsky-embed/dist/bsky-embed.es.js" async></script>
 <bsky-embed
   username="{{- .bskyUser -}}"
   limit="{{- with .bskyLimit -}}{{- . -}}{{- else -}}{{- 5 -}}{{- end -}}"
   link-image="true"
+  link-target="_blank"
   custom-styles=".flex { display: unset; }
         .w-full {font-size: 0.9rem; max-width :unset;}
         .whitespace-nowrap {white-space: normal;}"
-  {{- with .loadmore -}}load-more="{{- . -}}"{{- end -}}
-  {{- with .filter -}}filter="{{- . -}}"{{- end -}}
+  {{- with .loadmore }}
+  load-more="{{- . -}}"
+  {{- end -}}
+  {{ with .filter }}
+  filter="{{- . -}}"
+  {{- end -}}
 >
 </bsky-embed>
 {{- end -}}
