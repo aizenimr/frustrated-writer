@@ -129,7 +129,7 @@ body {
 	border-radius: 1rem;
 	margin: auto;
 }
-.entry-cover {
+.tag-entry .entry-cover {
 	display: unset;
 }
 .post-entry .entry-header {
