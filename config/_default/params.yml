@@ -19,6 +19,11 @@ ShowToc: false
 comments: true
 images: ["icons/gender.png"]
 
+# editPost:
+#   URL: "https://github.com/aizenimr/frustrated-writer/tree/main/content"
+#   Text: "הצעת שינויים" # edit text
+#   appendFilePath: true # to append file path to Edit link
+
 graphCommentsID: "Frustrated-Writer"
 
 profileMode:
