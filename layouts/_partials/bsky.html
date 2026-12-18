@@ -1,18 +1,10 @@
 {{- with site.Params.bluesky -}}
-<style>
-  .widget-powered-by {
-	text-align: left;
-	font-size: 0.7rem;
-	color: var(--secondary);
-	a {
-		color: inherit;
-		text-underline-offset: .25rem;
-		text-decoration: underline;
-	}
-}
-</style>
-<p class="widget-powered-by">Powered by <a href="https://github.com/Vincenius/bsky-embed" rel="noopener" target="_blank">bsky-embed</a></p>
-<script type="module" src="https://cdn.jsdelivr.net/npm/bsky-embed/dist/bsky-embed.es.js" async></script>
+{{- $ctxp := dict 
+  "src" "https://github.com/Vincenius/bsky-embed"
+  "label" "bsky-embed"
+-}}
+{{- partial "powered-by" $ctxp -}}
+<script type="module" src="{{- .src -}}" async></script>
 <bsky-embed
   username="{{- .bskyUser -}}"
   limit="{{- with .bskyLimit -}}{{- . -}}{{- else -}}{{- 5 -}}{{- end -}}"

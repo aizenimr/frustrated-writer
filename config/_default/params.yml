@@ -86,6 +86,7 @@ analytics:
 
 # Bluesky feed prefs
 bluesky:
+  src: "https://cdn.jsdelivr.net/npm/bsky-embed/dist/bsky-embed.es.js"
   bskyLimit: 5
   bskyUser: "aizenimr.com"
   filter: posts_with_replies
