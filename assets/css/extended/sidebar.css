@@ -69,3 +69,13 @@ div.widget a img {
 	height: auto;
 	object-fit: contain;
 }
+.widget-powered-by {
+	text-align: left;
+	font-size: 0.7rem;
+	color: var(--secondary);
+	a {
+		color: inherit;
+		text-underline-offset: .25rem;
+		text-decoration: underline;
+	}
+}
