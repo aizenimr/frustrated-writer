@@ -115,11 +115,11 @@ outputs:
 #     disabled: false
 #     privacyEnhanced: true
 
-services:
-  instagram:
-    disableInlineCSS: true
-  x:
-    disableInlineCSS: true
+# services:
+  # instagram:
+  #   disableInlineCSS: true
+  # x:
+  #   disableInlineCSS: true
   # googleAnalytics:
   #   id: G-YZF0GDK8SQ
 
@@ -128,11 +128,17 @@ module:
   - path: github.com/adityatelange/hugo-PaperMod
 
 related:
-  includeNewer: false
+  includeNewer: true
   threshold:  80
   toLower: true
   indices:
     - name: tags
       weight: 100
     - name: categories
+      weight: 80
+    - name: title
+      weight: 60
+    - name: content
+      weight: 80
+    - name: summary
       weight: 80
