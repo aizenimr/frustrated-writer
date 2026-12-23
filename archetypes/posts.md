@@ -4,7 +4,7 @@
 {{- $url := printf "%s/%s/" (replace $date "-" "/") $name }}
 title: "{{ replace $name "-" " " | title }}"
 date: {{ $date }}
-summary: "תיאור הפוסט למנועי חיפוש"
+summary: 
 author: נמרוד איזנברג
 type: post
 guid: {{ absURL "" }}{{ $url | urlize }}

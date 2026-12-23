@@ -3,7 +3,7 @@
 {{- $url := printf "%s/" $name }}
 title: "{{- $name -}}"
 date: {{ .Date }}
-summary: "תיאור הפוסט למנועי חיפוש"
+summary: 
 author: נמרוד איזנברג
 type: page
 guid: {{ absURL "" }}{{ $url | urlize }}
