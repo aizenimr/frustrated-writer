@@ -124,7 +124,7 @@ body {
 }
 .post-entry .entry-cover img {
 	object-fit: cover;
-	height: 150px;
+	aspect-ratio: 1 / 1;
 	width: 150px;
 	border-radius: 1rem;
 	margin: auto;
