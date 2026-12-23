@@ -54,9 +54,6 @@ html[dir="rtl"] .breadcrumbs svg {
 .entry-cover img {
 	border: 1px solid var(--border);
 }
-img[width][height]:not(.profile img) {
-	height: 150px;
-}
 .home-info p {
 	font-size: 1.1rem;
 }
