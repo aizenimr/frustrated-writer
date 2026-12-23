@@ -170,9 +170,10 @@ body {
 	background: var(--border);
 }
 .md-content blockquote {
-  background: var(--code-bg);
-  border-right: none;
-  padding: 1rem;
+	background: var(--code-bg);
+	border-right: none;
+	padding: 1rem;
+	width: fit-content;
 }
 .related-posts {
 	margin: var(--gap) 0;

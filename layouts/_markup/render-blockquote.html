@@ -1,0 +1,15 @@
+<figure>
+    <blockquote class="quote">
+        {{- .Text -}}
+    </blockquote>
+    {{- $caption := .Attributes.caption -}}
+    {{- $cite := .Attributes.cite -}}
+    {{- with $caption -}}
+    <figcaption>
+        {{- . | safeHTML -}}
+        {{- with $cite -}}
+        , <cite>{{- . | markdownify -}}</cite>
+        {{- end -}}
+    </figcaption>
+    {{- end -}}
+</figure>
