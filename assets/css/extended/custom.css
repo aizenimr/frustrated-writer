@@ -169,31 +169,11 @@ body {
 .post-categories a:hover,.paginav a:hover {
 	background: var(--border);
 }
-blockquote {
-  border-left: unset;
+.md-content blockquote {
+  background: var(--code-bg);
+  border-right: none;
   padding: 1rem;
 }
-
-blockquote p {
-  margin-bottom: unset;
-}
-
-blockquote.quote,
-blockquote.alert {
-  border-inline-start: unset;
-  background: var(--code-bg);
-  padding: 1rem 2rem;
-  max-width: fit-content;
-}
-
-.alert {
-	display: flex;
-}
-.alert-heading {
-	font-weight: bold;
-	margin-left: 1rem;
-}
-
 .related-posts {
 	margin: var(--gap) 0;
 	border-top: 1px solid var(--border);

@@ -1,5 +1,28 @@
-- id: load_more
-  translation: "עוד"
+load_more:
+  translation: עוד
 
-- id: "loading"
-  translation: "טוען עוד..."
+loading:
+  translation: טוען עוד...
+
+admonitions:
+  abstract: תקציר
+  caution: זהירות
+  code: קוד
+  conclusion: סיכום
+  danger: סכנה
+  error: שגיאה
+  example: דוגמה
+  experiment: ניסוי
+  goal: יעד
+  idea: רעיון
+  important: חשוב
+  info: מידע
+  memo: הערה
+  note: הערה
+  notify: הודעה
+  question: שאלה
+  quote: ציטוט
+  success: הצלחה
+  task: משימה
+  tip: טיפ
+  warning: אזהרה
