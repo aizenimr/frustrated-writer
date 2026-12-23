@@ -25,6 +25,9 @@
 	.entry-content {
 		display: unset;
 	}
+	.post-entry .entry-cover {
+		margin: auto 0 auto 1rem !important;
+	}
 }
 :root {
 	--main-width: 70%;
