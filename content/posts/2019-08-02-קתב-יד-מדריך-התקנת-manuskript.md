@@ -8,7 +8,7 @@ year: 2019
 month: 2019/08
 url: /2019/08/02/קתב-יד-מדריך-התקנת-manuskript/
 cover:
-  image: /2018/01/logo_manuskript1-1.webp
+  image: images/2018/01/logo_manuskript1-1.webp
 timeline_notification:
   - 1564728592
 publicize_tumblr_url:
