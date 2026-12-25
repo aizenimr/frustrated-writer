@@ -5,11 +5,17 @@
   "tip" ":bulb:"
   "warning" ":warning:"
 }}
+{{- $alertSign := "open" }}
+{{- with .AlertSign -}}
+  {{- if eq . "-" -}}
+    {{- $alertSign = "" -}}
+  {{- end -}}
+{{- end -}}
 {{- $css := resources.Get "css/extended/callouts.css" | resources.Minify | resources.Fingerprint -}}
 {{- with $css -}}
   <link rel="stylesheet" href="{{- .RelPermalink -}}" crossorigin="anonymous">
 {{- end -}}
-<details class="alert alert-{{ .AlertType }}">
+<details class="alert alert-{{ .AlertType }}" {{- $alertSign -}}>
     <summary class="alert-heading">
       {{ transform.Emojify (index $emojis .AlertType) }}
       <span>
