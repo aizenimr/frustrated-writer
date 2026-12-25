@@ -1,0 +1,26 @@
+{{ $emojis := dict
+  "caution" ":exclamation:"
+  "important" ":information_source:"
+  "note" ":label:"
+  "tip" ":bulb:"
+  "warning" ":warning:"
+}}
+{{- $css := resources.Get "css/extended/callouts.css" | resources.Minify | resources.Fingerprint -}}
+{{- with $css -}}
+  <link rel="stylesheet" href="{{- .RelPermalink -}}" crossorigin="anonymous">
+{{- end -}}
+<details class="alert alert-{{ .AlertType }}">
+    <summary class="alert-heading">
+      {{ transform.Emojify (index $emojis .AlertType) }}
+      <span>
+        {{ with .AlertTitle }}
+            {{ . }}
+        {{ else }}
+            {{ or (i18n .AlertType) (title .AlertType) }}
+      {{ end }}
+      </span>
+    </summary>
+    <div class="alert-content">
+        {{ .Text }}
+    </div>
+</details>

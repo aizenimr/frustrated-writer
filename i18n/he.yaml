@@ -4,25 +4,8 @@ load_more:
 loading:
   translation: טוען עוד...
 
-admonitions:
-  abstract: תקציר
-  caution: זהירות
-  code: קוד
-  conclusion: סיכום
-  danger: סכנה
-  error: שגיאה
-  example: דוגמה
-  experiment: ניסוי
-  goal: יעד
-  idea: רעיון
-  important: חשוב
-  info: מידע
-  memo: הערה
-  note: הערה
-  notify: הודעה
-  question: שאלה
-  quote: ציטוט
-  success: הצלחה
-  task: משימה
-  tip: טיפ
-  warning: אזהרה
+caution: זהירות
+important: חשוב
+note: הערה
+tip: טיפ
+warning: אזהרה

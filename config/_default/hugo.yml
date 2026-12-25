@@ -126,7 +126,6 @@ outputs:
 module:
   imports:
   - path: github.com/adityatelange/hugo-PaperMod
-  - path: github.com/KKKZOZ/hugo-admonitions
 
 related:
   includeNewer: true
