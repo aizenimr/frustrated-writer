@@ -1,8 +1,4 @@
 {{- $s := site.Params -}}
-{{- $css := resources.Get "css/extended/sidebar.css" | resources.Minify | resources.Fingerprint -}}
-{{- with $css -}}
-  <link rel="stylesheet" href="{{- .RelPermalink -}}">
-{{- end -}}
 <aside class="sidebar">
   <section class="sidebar_inner">
     <div class="widget">
