@@ -32,7 +32,8 @@ html[data-theme=dark], body[data-theme=dark], html[data-bs-theme=dark], html[dat
 }
 
 .alert-content {
-	padding: 1rem;
+    padding: 1rem;
+    background: var(--code-bg);
 }
 
 .alert-heading {
