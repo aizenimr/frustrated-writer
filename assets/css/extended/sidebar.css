@@ -33,37 +33,12 @@ aside li {
 	padding-right: 1rem;
 }
 .year-list li {
-	list-style: disclosure-closed;
-}
-.year-list li.opened {
-	list-style: disclosure-open;
-}
-.year-toggle {
-	background: none;
-	border: none;
-	width: 100%;
-	cursor: pointer;
-	text-align: right;
-	color: unset;
-}
-.month-list {
-	padding-left: 20px;
-	display: none;
-	text-align: right;
-}
-.month-list.open {
-	display: block;
-}
-.month-list.open li {
-	font-size: smaller;
-	cursor: pointer;
 	list-style: none;
 }
-.month-list.open li li:hover {
-	text-decoration: underline;
-}
-.toggled-text {
-	transition: visibility 1s, opacity 1s, font-size 1s;
+.year-list p {
+	margin-right: 1rem;
+	font-size: smaller;
+	margin-top: 0.3rem;
 }
 div.widget a img {
 	height: auto;

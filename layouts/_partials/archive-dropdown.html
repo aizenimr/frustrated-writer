@@ -1,28 +1,24 @@
 <div class="archive-menu">
-    <ul class="year-list">
-        {{- $years := .Site.Taxonomies.year -}}
-        {{- $months := .Site.Taxonomies.month -}}
-        {{- range $years -}}
-          {{- $year := .Page.Title -}}
-          <li>
-            <button class="year-toggle">{{- $year -}}&nbsp;({{- len . -}})</button>
-            <ul class="month-list">
-                {{- range $months -}}
-                  {{- if in .Page.Title $year -}}
-                    {{- $month := index (split .Page.Title "/") 1 -}}
-                    <li>
-                      {{- $name := "" -}}
-                      {{- range where hugo.Data.Months "month" $month -}}
-                        {{- $name = .name -}}
-                      {{- end -}}
-                      <a href="/{{- $year -}}/{{- $month -}}">{{- $name -}}&nbsp;({{- len . -}})</a>
-                    </li>
+  <ul class="year-list">
+    {{- $years := .Site.Taxonomies.year -}}
+    {{- $months := .Site.Taxonomies.month -}}
+    {{- range $years -}}
+      {{- $year := .Page.Title -}}
+      <li>
+        <details>
+          <summary>{{- $year -}}&nbsp;({{- len . -}})</summary>
+            {{- range $months -}}
+              {{- if in .Page.Title $year -}}
+              {{- $month := index (split .Page.Title "/") 1 -}}
+              {{- $name := "" -}}
+                {{- range where hugo.Data.Months "month" $month -}}
+                  {{- $name = .name -}}
                   {{- end -}}
+                  <p><a href="/{{- $year -}}/{{- $month -}}">{{- $name -}}&nbsp;({{- len . -}})</a></p>
                 {{- end -}}
-            </ul>
-          </li>
-        {{- end -}}
-    </ul>
+            {{- end -}}
+        </details>
+      </li>
+    {{- end -}}
+  </ul>
 </div>
-{{- $js := resources.Get "js/archive.js" | js.Build | minify | fingerprint -}}
-<script type="module" src="{{ $js.RelPermalink }}"></script>
