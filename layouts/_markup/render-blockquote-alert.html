@@ -5,21 +5,21 @@
   "tip" ":bulb:"
   "warning" ":warning:"
 }}
-{{- $alertSign := "" }}
+{{- $isOpen := "" }}
 {{- $isCollapsable := false -}}
 {{- with .AlertSign -}}
   {{- $isCollapsable = true -}}
   {{- if eq . "+" -}}
-    {{- $alertSign = "open" -}}
+    {{- $isOpen = "open" -}}
   {{- end -}}
 {{- end -}}
-{{- $css := resources.Get "css/extended/callouts.css" | resources.Minify | resources.Fingerprint -}}
-{{- with $css -}}
-  <link rel="stylesheet" href="{{- .RelPermalink -}}" crossorigin="anonymous">
-{{- end -}}
 {{- if $isCollapsable -}}
-<details class="alert alert-{{ .AlertType }}" {{- $alertSign -}}>
+<details class="alert alert-{{ .AlertType }}" {{- $isOpen -}}>
   <summary class="alert-heading">
+{{- else -}}
+  <div class="alert alert-{{ .AlertType }}">
+    <div class="alert-heading">
+{{- end -}}
     <span>
       {{ transform.Emojify (index $emojis .AlertType) }}
     </span>
@@ -30,27 +30,8 @@
           {{ or (i18n .AlertType) (title .AlertType) }}
     {{ end }}
     </span>
-  </summary>
+  {{- if $isCollapsable -}}</summary>{{- else -}}</div>{{- end -}}
   <div class="alert-content">
       {{ .Text }}
   </div>
-</details>
-{{- else -}}
-<div class="alert alert-{{ .AlertType }}">
-  <div class="alert-heading">
-    <span>
-      {{ transform.Emojify (index $emojis .AlertType) }}
-    </span>
-    <span>
-    {{ with .AlertTitle }}
-        {{ . }}
-    {{ else }}
-        {{ or (i18n .AlertType) (title .AlertType) }}
-    {{ end }}
-    </span>
-  </div>
-  <div class="alert-content">
-      {{ .Text }}
-  </div>
-</div>
-{{- end -}}
+{{- if $isCollapsable -}}</details>{{- else -}}</div>{{- end -}}
