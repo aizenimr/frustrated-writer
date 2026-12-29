@@ -1,5 +1,11 @@
 {
-  "initialExpandLevel": 0,
+  "initialExpandLevel": 2,
   "isFullKeyDisplayEnabled": false,
-  "shouldCommitBulkOperations": false
+  "shouldCommitBulkOperations": false,
+  "shouldConvertFlowCollections": true,
+  "__obsidianLib": {
+    "changelogNotice": {
+      "lastSeenVersion": "1.13.0"
+    }
+  }
 }
