@@ -5,3 +5,5 @@ content/.obsidian/workspace.json
 content/.obsidian/core-plugins.json
 content/.obsidian/appearance.json
 content/.obsidian/appearance.json
+worker/.dev.vars
+worker/.wrangler

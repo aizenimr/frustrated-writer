@@ -1,6 +1,47 @@
-<div class="form-subscribe">
-  <form action="submit" method="POST">
-    <input type="email" id="email" name="email" placeholder='כתובת דוא"ל' required="true">
-    <button type="submit">הרשמה</button>
-  </form>
-</div>
+{{- $domain := replace (replace .Site.BaseURL "https://" "") "/" "" -}}
+{{- $api := print "https://api." $domain -}}
+{{- $siteKey := "0x4AAAAAAGdxR-gr1PgQv4BG" -}}
+{{- if hugo.IsServer -}}
+  {{- $api = "http://localhost:8787" -}}
+  {{- $siteKey = "1x00000000000000000000AA" -}}
+{{- end -}}
+
+<form class="form-subscribe" data-api="{{ $api }}">
+  <label for="email">כתובת דוא"ל</label>
+  <input type="email" name="email" id="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+  <button type="submit">הרשמה</button>
+  <div class="cf-turnstile" data-sitekey="{{ $siteKey }}"></div>
+  <p class="subscribe-status" role="status" aria-live="polite"></p>
+</form>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+document.querySelectorAll("form.form-subscribe:not([data-ready])").forEach((form) => {
+  form.dataset.ready = "1";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = form.querySelector(".subscribe-status");
+    const button = form.querySelector("button");
+    const data = new FormData(form);
+    const token = data.get("cf-turnstile-response");
+    if (!token) { status.textContent = "Please wait for the verification to finish."; return; }
+    button.disabled = true;
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(form.dataset.api + "/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: data.get("email"), token }),
+      });
+      const result = await res.json();
+      status.textContent = result.message || result.error;
+      if (res.ok) form.querySelector("input[type=email]").value = "";
+    } catch {
+      status.textContent = "Network error. Please try again.";
+    } finally {
+      button.disabled = false;
+      window.turnstile?.reset(form.querySelector(".cf-turnstile"));
+    }
+  });
+});
+</script>

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS posts (
+  guid TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  broadcast_id TEXT,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);

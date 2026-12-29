@@ -2,6 +2,10 @@
 <aside class="sidebar">
   <section class="sidebar_inner">
     <div class="widget">
+      <h2>הרשמה לעדכונים</h2>
+      <p>{{- print "להרשמה לעדכונים במייל לחצו [כאן](/subscribe)" | markdownify -}}</p>
+    </div>
+    <div class="widget">
       <h2>בלוסקיי</h2>
       {{ partialCached "bsky" . }}
     </div>
