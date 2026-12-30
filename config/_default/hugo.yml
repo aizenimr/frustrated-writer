@@ -47,7 +47,7 @@ languages:
         - name: אודות
           url: about/
           weight: 2
-        - name: עדכונים במייל
+        - name: הרשמה לעדכונים
           url: subscribe/
           weight: 4
         - name: סיפורים
