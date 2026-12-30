@@ -19,6 +19,7 @@ export const messages = {
   },
   info: {
     confirmSubscription: "אישור הרשמה",
-    unsubscribe: "ביטול הרשמה"
+    unsubscribe: "ביטול הרשמה",
+    backToBlog: "בחזרה לבלוג"
   }
 };

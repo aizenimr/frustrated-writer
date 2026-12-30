@@ -129,7 +129,7 @@ async function linkAction(request, env, url) {
 
 function html(body, env, status = 200) {
   return new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${DOMAIN}</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px">${body}<p><a href="${env.SITE_URL}">Back to the blog</a></p>`,
+    `<!doctype html><html dir="rtl" lang="he-IL"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${DOMAIN}</title><body style="direction:rtl;font-family:sans-serif;text-align:center;padding:60px 20px">${body}<p><a href="${env.SITE_URL}">${messages.info.backToBlog}</a></p></html>`,
     { status, headers: { "Content-Type": "text/html;charset=utf-8", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } });
 }
 
