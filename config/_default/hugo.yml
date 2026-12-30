@@ -40,7 +40,7 @@ languages:
       tags: "/tag/:slug/"
       year: "/:year/"
       page:
-        page: "/:slug/"
+        pages: "/:slug/"
         posts: "/:year/:month/:day/:slug/"
     menu:
       main:
