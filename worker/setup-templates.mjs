@@ -1,27 +1,29 @@
 const KEY = process.env.RESEND_API_KEY;
 const FROM = "Frustrated Writer <updates@updates.aizenimr.com>";
 
-const page = (body) => `<!doctype html><html><body style="font-family:Arial,sans-serif;line-height:1.6;color:#222;max-width:560px;margin:auto;padding:24px">${body}</body></html>`;
-const footer = `<hr><p style="font-size:12px;color:#777">You subscribed to updates from aizenimr.com. <a href="{{{OPT_OUT_URL}}}">Unsubscribe</a></p>`;
+const page = (body) => `<!doctype html><html dir="rtl" lang="he-IL"><body style="direction:rtl;font-family:Arial,sans-serif;line-height:1.6;color:#222;max-width:560px;margin:auto;padding:24px">${body}</body></html>`;
+const footer = `<hr /><p style="font-size:14px;color:#777">נרשמתם לקבלת עדכונים מבלוג <a href="https://aizenimr.com">הכותב המתוסכל</a>.</p><p style="font-size:14px;color:#777"><a href="{{{OPT_OUT_URL}}}">לביטול ההרשמה</a></p>`;
+
 
 const templates = [
   {
     alias: "confirm-subscription",
-    subject: "Please confirm your subscription",
+    subject: 'אישור הרשמה לעדכונים מבלוג "הכותב המתוסכל"',
     vars: ["CONFIRM_URL"],
-    html: page(`<h2>One more step</h2><p>Confirm that you want email updates from aizenimr.com.</p><p><a href="{{{CONFIRM_URL}}}">Confirm my subscription</a></p><p>If you did not ask for this, ignore this email.</p>`),
+    html: page(`<h2>עוד דבר אחד קטנטן...</h2><p>אנא אשרו שברצונכם לקבל מיילים מבלוג "הכותב המתוסכל".</p><p><a href="{{{CONFIRM_URL}}}">אישור ההרשמה שלי</a></p><p>אם לא ביקשתם להירשם לקבלת עדכונים, תרגישו חופשיים להתעלם מהודעה זו.</p>`),
   },
   {
     alias: "welcome",
-    subject: "You are subscribed to aizenimr.com",
+    subject: 'קבלת עדכונים מבלוג "הכותב המתוסכל"',
     vars: ["OPT_OUT_URL"],
-    html: page(`<h2>Welcome!</h2><p>You will get an email when a new post is published.</p>${footer}`),
+    html: page(`<h2>ברוך.ה הבא.ה!</h2><p>נרשמתם בהצלחה לקבלת עדכונים מבלוג "הכותב המתוסכל".</p><p>לכתובת זו יישלח מייל בכל פעם שיפורסם פוסט חדש.</p>${footer}`),
   },
   {
     alias: "new-post",
-    subject: "New post: {{{POST_TITLE}}}",
-    vars: ["POST_TITLE", "POST_URL", "POST_SUMMARY", "OPT_OUT_URL"],
-    html: page(`<h2>{{{POST_TITLE}}}</h2><p>{{{POST_SUMMARY}}}</p><p><a href="{{{POST_URL}}}">Read the post</a></p>${footer}`),
+    subject: "פוסט חדש: {{{POST_TITLE}}}",
+    vars: ["POST_TITLE", "POST_URL", "POST_SUMMARY", "OPT_OUT_URL", "POST_IMAGE"],
+    html: page(`<article><figure style="margin: 0;"><a href="{{{POST_URL}}}" target="_blank" rel="noopener noreferrer"><img style="width:100%;border:1px solid rgb(238, 238, 238);border-radius:8px;" loading="lazy" decoding="async" src="{{{POST_IMAGE}}}"></a></figure>
+    <h2>{{{POST_TITLE}}}</h2><p>{{{POST_SUMMARY}}}</p><p><a href="{{{POST_URL}}}" target="_blank" rel="noopener noreferrer">קראו את הפוסט</a></p></article>${footer}`),
   },
 ];
 
