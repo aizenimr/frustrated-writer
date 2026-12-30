@@ -2,6 +2,10 @@
 <aside class="sidebar">
   <section class="sidebar_inner">
     <div class="widget">
+      <h2>הרשמה לעדכונים</h2>
+    {{ partialCached "subscribe" . }}
+    </div>
+    <div class="widget">
       <h2>בלוסקיי</h2>
       {{ partialCached "bsky" . }}
     </div>

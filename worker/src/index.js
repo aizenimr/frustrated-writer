@@ -1,5 +1,11 @@
+import { messages } from "./messages.js";
+
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const enc = new TextEncoder();
+
+const DOMAIN = "aizenimr.com";
+const TURNSTILE_SITE_VERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const RESEND_API = "https://api.resend.com";
 
 export default {
   async fetch(request, env) {
@@ -8,10 +14,10 @@ export default {
       if (url.pathname === "/subscribe") return await subscribe(request, env);
       if (url.pathname === "/confirm" || url.pathname === "/unsubscribe")
         return await linkAction(request, env, url);
-      return new Response("Not found", { status: 404 });
+      return new Response(messages.errors.notFound, { status: 404 });
     } catch (err) {
       console.error(err.stack || err);
-      return json({ error: "Something went wrong. Please try again later." }, 500, cors(request, env));
+      return json({ error: messages.errors.somethingWrong }, 500, cors(request, env));
     }
   },
 
@@ -38,29 +44,29 @@ const json = (data, status, headers) =>
 
 async function subscribe(request, env) {
   const headers = cors(request, env);
-  if (!headers) return json({ error: "Forbidden" }, 403);
+  if (!headers) return json({ error: messages.errors.forbidden }, 403);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, headers);
+  if (request.method !== "POST") return json({ error: messages.errors.methodNotAllowed }, 405, headers);
 
   const ip = request.headers.get("CF-Connecting-IP") || "local";
   if (env.RATE_LIMITER && !(await env.RATE_LIMITER.limit({ key: ip })).success)
-    return json({ error: "Too many attempts. Try again in a minute." }, 429, headers);
+    return json({ error: messages.errors.tooManyAttempts }, 429, headers);
 
   const raw = await request.text();
-  if (raw.length > 5000) return json({ error: "Request too large" }, 413, headers);
+  if (raw.length > 5000) return json({ error: messages.errors.requestTooLarge }, 413, headers);
   let body;
-  try { body = JSON.parse(raw); } catch { return json({ error: "Invalid request" }, 400, headers); }
+  try { body = JSON.parse(raw); } catch { return json({ error: messages.errors.invalidRequest }, 400, headers); }
 
   const email = String(body?.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL_RE.test(email))
-    return json({ error: "Please enter a valid email address." }, 400, headers);
+    return json({ error: messages.errors.invalidEmail }, 400, headers);
 
-  const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+  const check = await fetch(TURNSTILE_SITE_VERIFY, {
     method: "POST",
     body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(body.token || ""), remoteip: ip }),
   });
   if (!(await check.json()).success)
-    return json({ error: "Verification failed. Please try again." }, 400, headers);
+    return json({ error: messages.errors.turnstileVerifyFailed }, 400, headers);
 
   let needsConfirm = env.DOUBLE_OPT_IN !== "false";
   if (!needsConfirm) {
@@ -75,11 +81,11 @@ async function subscribe(request, env) {
     const token = await sign(env, { p: "confirm", e: email, x: (hour + 49) * 3600000 });
     await sendTemplate(env, email, "confirm-subscription",
       { CONFIRM_URL: `${env.API_URL}/confirm?t=${token}` }, `confirm/${await hash(email)}/${hour}`);
-    return json({ message: "Almost done! Check your inbox and confirm your subscription." }, 200, headers);
+    return json({ message: messages.success.almostDone }, 200, headers);
   }
 
   await activate(env, email);
-  return json({ message: "You are subscribed! We sent you a welcome email." }, 200, headers);
+  return json({ message: messages.success.subscription }, 200, headers);
 }
 
 async function activate(env, email) {
@@ -104,26 +110,26 @@ async function activate(env, email) {
 async function linkAction(request, env, url) {
   const purpose = url.pathname.slice(1);
   const data = await verify(env, url.searchParams.get("t"));
-  if (!data || data.p !== purpose) return html("<p>This link is invalid or has expired.</p>", env, 400);
+  if (!data || data.p !== purpose) return html(`<p>${messages.errors.linkExpired}</p>`, env, 400);
 
   // GET only shows a button, so mail scanners that open links change nothing
   if (request.method === "GET") {
-    const label = purpose === "confirm" ? "Confirm subscription" : "Unsubscribe";
+    const label = purpose === "confirm" ? messages.info.confirmSubscription : messages.info.unsubscribe;
     return html(`<form method="post"><button style="font-size:18px;padding:10px 20px">${label}</button></form>`, env);
   }
-  if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (request.method !== "POST") return new Response(messages.errors.methodNotAllowed, { status: 405 });
 
   if (purpose === "confirm") {
     await activate(env, data.e);
-    return html("<p>Your subscription is confirmed. Thank you!</p>", env);
+    return html(`<p>${messages.success.subscriptionConfirmed}</p>`, env);
   }
   must(await resend(env, "PATCH", `/contacts/${encodeURIComponent(data.e)}`, { unsubscribed: true }));
-  return html("<p>You have been unsubscribed.</p>", env);
+  return html(`<p>${messages.success.unsubscribeConfirmed}</p>`, env);
 }
 
 function html(body, env, status = 200) {
   return new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>aizenimr.com</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px">${body}<p><a href="${env.SITE_URL}">Back to the blog</a></p>`,
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${DOMAIN}</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px">${body}<p><a href="${env.SITE_URL}">Back to the blog</a></p>`,
     { status, headers: { "Content-Type": "text/html;charset=utf-8", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } });
 }
 
@@ -155,7 +161,7 @@ async function verify(env, token) {
 /* ---------- Resend ---------- */
 
 async function resend(env, method, path, body, extra = {}) {
-  const res = await fetch("https://api.resend.com" + path, {
+  const res = await fetch(RESEND_API + path, {
     method,
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json", ...extra },
     body: body ? JSON.stringify(body) : undefined,
@@ -248,11 +254,33 @@ async function checkFeed(env) {
   }
 }
 
+async function coverImage(env, post) {
+  try {
+    // Same host as the feed, so this also works with hugo server
+    const res = await fetch(new URL(new URL(post.link).pathname, env.RSS_URL));
+    if (!res.ok) return "";
+    for (const [tag] of (await res.text()).matchAll(/<meta\b[^>]*>/gi)) {
+      const attr = {};
+      // Quotes are optional because minified HTML often drops them
+      for (const m of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g))
+        attr[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4];
+      if (attr.property === "og:image" && attr.content) {
+        const src = new URL(decode(attr.content), post.link).href;
+        return `${escapeHtml(src)}`;
+      }
+    }
+  } catch (err) {
+    console.error("Cover image lookup failed:", err.message);
+  }
+  return ""; // no image: the email is still sent
+}
+
 async function createDraft(env, post) {
   const tpl = must(await resend(env, "GET", "/templates/new-post"));
   if (!tpl.html.includes("{{{OPT_OUT_URL}}}")) throw new Error("Template has no unsubscribe link");
   const fill = (text, values) => Object.entries(values)
     .reduce((out, [k, v]) => out.split(`{{{${k}}}}`).join(v), text);
+  const image = await coverImage(env, post);
 
   return must(await resend(env, "POST", "/broadcasts", {
     segment_id: env.SEGMENT_ID,
@@ -261,6 +289,7 @@ async function createDraft(env, post) {
     subject: fill(tpl.subject || "New post: {{{POST_TITLE}}}", { POST_TITLE: post.title }),
     html: fill(tpl.html, {
       POST_TITLE: escapeHtml(post.title),
+      POST_IMAGE: image,
       POST_SUMMARY: escapeHtml(post.summary),
       POST_URL: escapeHtml(post.link),
       OPT_OUT_URL: "{{{RESEND_UNSUBSCRIBE_URL}}}", // Resend makes a personal link per recipient

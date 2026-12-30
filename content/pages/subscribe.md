@@ -6,7 +6,7 @@ summary: טופס הרשמה לקבלת עדכונים על פוסטים חדש�
 author: נמרוד איזנברג
 type: page
 guid: https://aizenimr.com/subscribe/
-draft: true
+draft: false
 showtoc: false
 comments: false
 hidemeta: true
