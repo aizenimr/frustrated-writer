@@ -216,3 +216,7 @@ body {
 	display:none;
 	margin-top: 10px;
 }
+
+.no-bullets ul {
+	list-style-type: none;
+}
