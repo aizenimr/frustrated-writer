@@ -224,11 +224,17 @@ body {
 .md-content dl {
 	background: var(--code-bg);
 	display: inherit;
-	padding: calc(var(--content-gap)/2);
+	padding: var(--content-gap);
+	width: fit-content;
 }
 
 .md-content dd {
 	margin-bottom: var(--content-gap);
+	width: unset;
+}
+
+.md-content dt {
+	width: unset;
 }
 
 .md-content dd ~ dd, .md-content dt ~ dt {
