@@ -1,0 +1,63 @@
+/* reading mode */
+dl dt {
+  font-weight: bold;
+  padding-block-start: var(--list-spacing);
+}
+
+dd {
+  margin-inline-start: var(--list-indent);
+  padding-block-end: var(--list-spacing);
+  padding-left: 1em;
+  margin-left: 0;
+}
+
+/* live preview */
+.dl-dt {
+  font-weight: bold;
+  padding-block-start: var(--list-spacing);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.dl-dd-reg, .markdown-source-view.mod-cm6 .cm-line.dl-dd-indent {
+  padding-inline-start: var(--list-indent-editing);
+  padding-block-end: var(--list-spacing); /* to add space between definitions, must use padding */
+}
+
+.markdown-source-view.mod-cm6 .cm-line.dl-dd-indent {
+  text-indent: 0;
+}
+
+.dl-hidden-marker {
+  display: none;
+}
+
+dl {
+  margin-block: var(--p-spacing);
+  margin-inline: 0;
+  padding: 0;
+}
+
+/* lists inside definitions: reading mode */
+.markdown-rendered dd > ul,
+.markdown-rendered dd > ol {
+  margin-block: 0;
+}
+
+/* lists inside definitions: live preview */
+.markdown-source-view.mod-cm6 .cm-line.dl-dd-list {
+  padding-inline-start: calc(var(--list-indent-editing) * 2);
+}
+
+.dl-list-bullet {
+  font-size: 0;
+}
+
+.dl-list-bullet::before {
+  content: "\2022";
+  font-size: var(--font-text-size);
+  color: var(--list-marker-color);
+}
+
+.dl-list-marker,
+.dl-list-number {
+  color: var(--list-marker-color);
+}
