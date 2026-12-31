@@ -185,7 +185,7 @@ body {
 .md-content blockquote {
 	background: var(--code-bg);
 	border-right: none;
-	padding: 1rem;
+	padding: var(--content-gap);
 	width: fit-content;
 }
 .related-posts {
@@ -219,4 +219,18 @@ body {
 
 .no-bullets ul {
 	list-style-type: none;
+}
+
+.md-content dl {
+	background: var(--code-bg);
+	display: inherit;
+	padding: calc(var(--content-gap)/2);
+}
+
+.md-content dd {
+	margin-bottom: var(--content-gap);
+}
+
+.md-content dd ~ dd, .md-content dt ~ dt {
+  margin-top: unset;
 }
